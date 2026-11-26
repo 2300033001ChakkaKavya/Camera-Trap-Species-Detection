@@ -1,0 +1,7 @@
+actual_species,predicted_species,total_errors,images_copied
+bobcat,squirrel,110,8
+bobcat,rabbit,80,8
+bobcat,opossum,59,8
+bobcat,cat,58,8
+raccoon,opossum,48,8
+dog,cat,42,8

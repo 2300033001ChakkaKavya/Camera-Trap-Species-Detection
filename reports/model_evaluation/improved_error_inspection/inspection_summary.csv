@@ -1,0 +1,10 @@
+﻿actual_species,predicted_species,total_errors,images_in_contact_sheet,contact_sheet
+bobcat,squirrel,112,12,C:\Capstone\Camera_Trap_Detection\reports\model_evaluation\improved_error_inspection\bobcat_to_squirrel\contact_sheet.jpg
+bobcat,dog,107,12,C:\Capstone\Camera_Trap_Detection\reports\model_evaluation\improved_error_inspection\bobcat_to_dog\contact_sheet.jpg
+bobcat,coyote,87,12,C:\Capstone\Camera_Trap_Detection\reports\model_evaluation\improved_error_inspection\bobcat_to_coyote\contact_sheet.jpg
+bobcat,opossum,50,12,C:\Capstone\Camera_Trap_Detection\reports\model_evaluation\improved_error_inspection\bobcat_to_opossum\contact_sheet.jpg
+bobcat,rabbit,20,12,C:\Capstone\Camera_Trap_Detection\reports\model_evaluation\improved_error_inspection\bobcat_to_rabbit\contact_sheet.jpg
+opossum,squirrel,45,12,C:\Capstone\Camera_Trap_Detection\reports\model_evaluation\improved_error_inspection\opossum_to_squirrel\contact_sheet.jpg
+dog,cat,37,12,C:\Capstone\Camera_Trap_Detection\reports\model_evaluation\improved_error_inspection\dog_to_cat\contact_sheet.jpg
+raccoon,opossum,36,12,C:\Capstone\Camera_Trap_Detection\reports\model_evaluation\improved_error_inspection\raccoon_to_opossum\contact_sheet.jpg
+rabbit,bird,26,12,C:\Capstone\Camera_Trap_Detection\reports\model_evaluation\improved_error_inspection\rabbit_to_bird\contact_sheet.jpg

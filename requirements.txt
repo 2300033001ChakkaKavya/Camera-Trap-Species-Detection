@@ -1,0 +1,15 @@
+
+Flask
+Flask-SQLAlchemy
+SQLAlchemy
+Werkzeug
+reportlab
+torch
+torchvision
+PytorchWildlife==1.3.0
+Pillow
+pandas
+numpy
+matplotlib
+opencv-python
+supervision

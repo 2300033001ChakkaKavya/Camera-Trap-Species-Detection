@@ -1,0 +1,114 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Dataset
+dataset/
+datasets/
+
+# Generated training crops
+train_crops*/
+test_crops*/
+val_crops*/
+
+# Uploaded images
+uploads/*
+!uploads/.gitkeep
+monitoring_uploads/
+
+# Generated outputs
+output/*
+!output/.gitkeep
+
+# Local database
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Full environment snapshot
+requirements_full.txt
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Generated training crops
+train_crops*/
+test_crops*/
+val_crops*/
+
+# Full environment snapshot
+requirements_full.txt
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# Temporary files
+*.tmp
+*.bak
+# Detailed misclassification image samples
+reports/model_evaluation/error_inspection/*/
+reports/model_evaluation/error_inspection/**/*.jpg
+# Ignore individual error inspection images
+reports/model_evaluation/error_inspection/*/*.jpg
+# Detailed error inspection images
+reports/model_evaluation/error_inspection/*/
+reports/model_evaluation/improved_error_inspection/*/
+# Python test cache
+.pytest_cache/
+
+# Generated training crops
+train_crops*/
+test_crops*/
+val_crops*/
+
+# Full environment snapshot
+requirements_full.txt
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Detailed error inspection sample folders
+reports/model_evaluation/error_inspection/*/
+reports/model_evaluation/improved_error_inspection/*/

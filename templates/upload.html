@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Monitoring Session | Wildlife Intelligence</title>
+    <style>
+        :root {
+            --forest: #173d2d;
+            --forest-light: #245b40;
+            --green: #347650;
+            --lime: #c7e6a0;
+            --bg: #f5f7f2;
+            --surface: #ffffff;
+            --text: #20352a;
+            --muted: #718076;
+            --border: #e1e8df;
+            --soft: #eff5ed;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        .topbar {
+            background: var(--forest);
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-mark {
+            width: 42px; height: 42px; display: grid; place-items: center;
+            background: #2c6044; border: 1px solid #47785b;
+            border-radius: 13px; font-size: 23px;
+        }
+        .brand h1 { margin: 0; font-size: 17px; letter-spacing: .2px; }
+        .brand p { margin: 4px 0 0; color: #c5d8ca; font-size: 12px; }
+        .top-link {
+            color: white; text-decoration: none; font-size: 13px;
+            font-weight: 600; padding: 10px 14px;
+            border: 1px solid #52745e; border-radius: 9px;
+        }
+        .container { width: min(1060px, 92%); margin: 34px auto 55px; }
+        .back-link {
+            display: inline-flex; gap: 8px; align-items: center;
+            margin-bottom: 22px; color: var(--green);
+            text-decoration: none; font-size: 13px; font-weight: 700;
+        }
+        .intro { margin-bottom: 26px; }
+        .eyebrow {
+            color: var(--green); font-size: 11px; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 1.6px;
+        }
+        .intro h2 { font-size: clamp(27px, 4vw, 36px); margin: 9px 0; letter-spacing: -1px; }
+        .intro p { max-width: 660px; color: var(--muted); line-height: 1.7; margin: 0; font-size: 14px; }
+        .layout {
+            display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(230px, .8fr);
+            gap: 22px; align-items: start;
+        }
+        .card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 17px; padding: 27px;
+            box-shadow: 0 8px 26px rgba(27, 53, 34, .035);
+        }
+        .card-heading {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            gap: 12px; margin-bottom: 23px;
+        }
+        .card-heading h3 { margin: 0 0 6px; font-size: 18px; }
+        .card-heading p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+        .step {
+            border-radius: 8px; padding: 7px 9px; color: var(--green);
+            background: var(--soft); font-size: 11px; font-weight: 800; white-space: nowrap;
+        }
+        .field { margin-bottom: 21px; }
+        label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 750; }
+        .optional { color: #8b968d; font-weight: 500; }
+        input[type="text"], input[type="date"] {
+            width: 100%; padding: 13px 14px; border: 1px solid #d7e0d6;
+            border-radius: 10px; color: var(--text); background: white;
+            font: inherit; font-size: 13px; outline: none; transition: border .2s, box-shadow .2s;
+        }
+        input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(52,118,80,.1); }
+        .dropzone {
+            padding: 26px 20px; text-align: center; background: #f9fbf7;
+            border: 1.5px dashed #b7cbb7; border-radius: 14px;
+            transition: background .2s, border-color .2s;
+        }
+        .dropzone.dragover { background: #edf6e9; border-color: var(--green); }
+        .upload-icon {
+            display: grid; place-items: center; margin: 0 auto 13px;
+            width: 52px; height: 52px; border-radius: 15px;
+            background: #e8f1e4; color: var(--forest); font-size: 25px;
+        }
+        .dropzone strong { display: block; font-size: 14px; }
+        .dropzone p { color: var(--muted); font-size: 12px; line-height: 1.7; margin: 8px auto 15px; max-width: 390px; }
+        .choose-label {
+            display: inline-flex; padding: 10px 15px; border: 1px solid #cbdac8;
+            background: white; color: var(--forest); border-radius: 9px;
+            cursor: pointer; font-size: 12px; font-weight: 750;
+        }
+        input[type="file"] { display: none; }
+        .selected {
+            display: none; margin-top: 15px; padding: 13px;
+            text-align: left; border: 1px solid var(--border);
+            background: white; border-radius: 10px;
+        }
+        .selected-row { display: flex; gap: 11px; align-items: center; }
+        .file-icon { font-size: 22px; }
+        .selected strong { font-size: 12px; overflow-wrap: anywhere; }
+        .selected small { display: block; color: var(--muted); margin-top: 4px; font-size: 11px; }
+        .hint { color: var(--muted); font-size: 11px; line-height: 1.6; margin-top: 9px; }
+        .notice {
+            display: flex; align-items: flex-start; gap: 11px; margin-top: 20px;
+            padding: 14px; background: #f2f6ed; border-radius: 10px;
+            color: #506a51; font-size: 12px; line-height: 1.7;
+        }
+        .notice-icon { font-size: 17px; }
+        .actions { display: flex; gap: 10px; margin-top: 24px; }
+        .btn {
+            border: 0; border-radius: 10px; padding: 13px 17px;
+            font-size: 12px; font-weight: 750; cursor: pointer;
+            text-decoration: none; text-align: center; transition: .2s;
+        }
+        .primary { flex: 1; background: var(--forest); color: white; }
+        .primary:hover { background: var(--forest-light); transform: translateY(-1px); }
+        .secondary { background: #edf1eb; color: #425548; }
+        .btn:disabled { opacity: .65; cursor: wait; transform: none; }
+        .side-card { background: var(--forest); color: white; overflow: hidden; padding: 23px; }
+        .side-card h3 { margin: 0 0 7px; font-size: 16px; }
+        .side-card > p { margin: 0; color: #c2d4c6; font-size: 12px; line-height: 1.7; }
+        .pipeline { margin-top: 25px; }
+        .pipeline-step { display: flex; gap: 12px; margin-top: 19px; align-items: flex-start; }
+        .number {
+            flex: 0 0 29px; height: 29px; display: grid; place-items: center;
+            background: #2b5a40; border: 1px solid #4d7658;
+            border-radius: 9px; color: var(--lime); font-size: 11px; font-weight: 800;
+        }
+        .pipeline-step strong { display: block; font-size: 12px; margin: 1px 0 5px; }
+        .pipeline-step span { color: #bfd0c2; font-size: 11px; line-height: 1.6; display: block; }
+        .side-footer { margin-top: 25px; padding-top: 17px; border-top: 1px solid #365944; color: #c5d8ca; font-size: 11px; line-height: 1.7; }
+        .footer { text-align: center; color: #8a968b; font-size: 11px; margin-top: 27px; }
+        @media(max-width: 760px) {
+            .layout { grid-template-columns: 1fr; }
+            .side-card { order: 2; }
+            .topbar { padding: 16px 4%; }
+            .container { margin-top: 25px; }
+        }
+        @media(max-width: 480px) {
+            .top-link { display: none; }
+            .card { padding: 19px; }
+            .actions { flex-direction: column; }
+            .btn { width: 100%; }
+            .intro h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-mark">♧</div>
+        <div>
+            <h1>Wildlife Intelligence</h1>
+            <p>Camera-Trap Monitoring Platform</p>
+        </div>
+    </div>
+    <a class="top-link" href="{{ url_for('dashboard') }}">← Dashboard</a>
+</header>
+
+<main class="container">
+    <a class="back-link" href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+
+    <section class="intro">
+        <div class="eyebrow">Field data management</div>
+        <h2>Create a monitoring session</h2>
+        <p>Upload camera-trap photographs to detect animals, classify species and build a searchable record of wildlife activity.</p>
+    </section>
+
+    <div class="layout">
+        <section class="card">
+            <div class="card-heading">
+                <div>
+                    <h3>Session configuration</h3>
+                    <p>Enter the monitoring details and choose your image folder.</p>
+                </div>
+                <span class="step">STEP 01 / 02</span>
+            </div>
+
+            <form id="uploadForm" method="POST" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+                <div class="field">
+                    <label for="session_name">Session name</label>
+                    <input type="text" id="session_name" name="session_name"
+                           placeholder="e.g. Forest Zone A — Morning Survey" required maxlength="120">
+                </div>
+
+                <div class="field">
+                    <label for="session_date">Monitoring date</label>
+                    <input type="date" id="session_date" name="session_date" required>
+                    <div class="hint">Choose the date associated with this monitoring session.</div>
+                </div>
+
+                <div class="field">
+                    <label for="images">Camera-trap image folder</label>
+                    <div class="dropzone" id="dropzone">
+                        <div class="upload-icon">↥</div>
+                        <strong>Select your camera-trap dataset</strong>
+                        <p>Choose a folder containing images. Nested folders are supported by compatible browsers.</p>
+                        <label class="choose-label" for="images">Choose image folder</label>
+                        <input type="file" id="images" name="images" webkitdirectory directory multiple accept="image/*" required>
+                        <div class="selected" id="selected">
+                            <div class="selected-row">
+                                <span class="file-icon">▤</span>
+                                <div>
+                                    <strong id="folderName">Selected dataset</strong>
+                                    <small id="selectedInfo">No images selected</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hint">Supported formats: JPG, JPEG, PNG, BMP, TIFF and WEBP. Unsupported files will not be counted as images.</div>
+                </div>
+
+                <div class="notice">
+                    <span class="notice-icon">ⓘ</span>
+                    <div><strong>Before you begin</strong><br>
+                    Processing time depends on dataset size and computer performance. Keep the application running while the analysis is in progress.</div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn primary" id="submitButton">Upload and start analysis →</button>
+                    <a href="{{ url_for('dashboard') }}" class="btn secondary">Cancel</a>
+                </div>
+            </form>
+        </section>
+
+        <aside class="card side-card">
+            <div class="eyebrow" style="color:#c7e6a0">Analysis workflow</div>
+            <h3 style="margin-top:10px">From images to insight</h3>
+            <p>Your uploaded dataset passes through the wildlife analysis pipeline.</p>
+
+            <div class="pipeline">
+                <div class="pipeline-step">
+                    <div class="number">01</div>
+                    <div><strong>Dataset intake</strong><span>Collect and prepare the selected camera-trap images.</span></div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="number">02</div>
+                    <div><strong>Animal detection</strong><span>MegaDetector identifies potential animal regions.</span></div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="number">03</div>
+                    <div><strong>Species classification</strong><span>Classify detected animals with the trained species model.</span></div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="number">04</div>
+                    <div><strong>Results and reporting</strong><span>Save detections and make the session available for review.</span></div>
+                </div>
+            </div>
+
+            <div class="side-footer">Designed for structured camera-trap analysis and wildlife monitoring.</div>
+        </aside>
+    </div>
+    <div class="footer">Wildlife Intelligence · Camera-Trap Species Detection for Wildlife Conservation</div>
+</main>
+
+<script>
+    const fileInput = document.getElementById("images");
+    const selected = document.getElementById("selected");
+    const selectedInfo = document.getElementById("selectedInfo");
+    const folderName = document.getElementById("folderName");
+    const form = document.getElementById("uploadForm");
+    const submitButton = document.getElementById("submitButton");
+    const dropzone = document.getElementById("dropzone");
+
+    const supportedExtensions = [".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tif", ".tiff"];
+
+    fileInput.addEventListener("change", function () {
+        const files = Array.from(this.files);
+        const imageFiles = files.filter(file =>
+            supportedExtensions.some(ext => file.name.toLowerCase().endsWith(ext))
+        );
+
+        selected.style.display = files.length ? "block" : "none";
+        selectedInfo.textContent = `${imageFiles.length} supported image(s) · ${files.length} total file(s)`;
+        const firstPath = files[0]?.webkitRelativePath || "";
+        folderName.textContent = firstPath ? firstPath.split("/")[0] : "Selected dataset";
+    });
+
+    ["dragenter", "dragover"].forEach(eventName => {
+        dropzone.addEventListener(eventName, event => {
+            event.preventDefault();
+            dropzone.classList.add("dragover");
+        });
+    });
+    ["dragleave", "drop"].forEach(eventName => {
+        dropzone.addEventListener(eventName, event => {
+            event.preventDefault();
+            dropzone.classList.remove("dragover");
+        });
+    });
+
+    const dateInput = document.getElementById("session_date");
+    const localToday = new Date();
+    dateInput.value = `${localToday.getFullYear()}-${String(localToday.getMonth()+1).padStart(2,"0")}-${String(localToday.getDate()).padStart(2,"0")}`;
+
+    form.addEventListener("submit", function (event) {
+        const files = Array.from(fileInput.files);
+        const imageFiles = files.filter(file =>
+            supportedExtensions.some(ext => file.name.toLowerCase().endsWith(ext))
+        );
+
+        if (!imageFiles.length) {
+            event.preventDefault();
+            alert("Please select a folder containing supported image files.");
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Uploading dataset… please wait";
+    });
+</script>
+</body>
+</html>

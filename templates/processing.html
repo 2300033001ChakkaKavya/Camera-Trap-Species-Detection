@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Analysis | Wildlife Intelligence</title>
+    <style>
+        :root {
+            --forest: #173d2d; --green: #347650; --bg: #f5f7f2;
+            --text: #20352a; --muted: #77847a; --border: #e1e8df;
+            --soft: #edf4e9; --white: #fff;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, "Segoe UI", Arial, sans-serif; }
+        .topbar { padding: 17px 6%; background: var(--forest); color: white; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: #2c6044; font-size: 22px; }
+        .brand h1 { margin: 0; font-size: 16px; }
+        .brand p { margin: 4px 0 0; color: #c7d8ca; font-size: 11px; }
+        .live { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #52735d; border-radius: 30px; padding: 8px 12px; font-size: 11px; color: #e0eadf; }
+        .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #a7dc79; box-shadow: 0 0 0 4px #315a40; }
+        .container { width: min(1000px, 92%); margin: 36px auto 55px; }
+        .back { color: var(--green); text-decoration: none; font-size: 12px; font-weight: 750; }
+        .heading { margin: 24px 0; }
+        .eyebrow { text-transform: uppercase; letter-spacing: 1.6px; color: var(--green); font-size: 10px; font-weight: 850; }
+        h2 { font-size: clamp(25px, 4vw, 34px); letter-spacing: -.7px; margin: 8px 0; overflow-wrap: anywhere; }
+        .subtitle { color: var(--muted); font-size: 13px; line-height: 1.7; max-width: 650px; margin: 0; }
+        .main-card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: 0 8px 30px rgba(25,52,33,.04); }
+        .card-top { padding: 24px 27px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .card-top h3 { margin: 0 0 5px; font-size: 15px; }
+        .card-top p { margin: 0; font-size: 11px; color: var(--muted); }
+        .status-pill { background: #edf4e9; color: #326845; border-radius: 30px; padding: 8px 12px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+        .card-body { padding: 29px 27px; }
+        .progress-heading { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin-bottom: 13px; }
+        .progress-heading strong { font-size: 13px; }
+        .percent { font-size: 34px; font-weight: 800; letter-spacing: -1.4px; color: var(--forest); }
+        .track { width: 100%; height: 11px; background: #e9eee7; border-radius: 20px; overflow: hidden; }
+        .fill { width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2b6945, #77a85c); transition: width .45s ease; position: relative; }
+        .fill.active { background-size: 200% 100%; animation: shimmer 2s linear infinite; }
+        @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+        .progress-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; color: var(--muted); font-size: 11px; }
+        .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 26px; }
+        .metric { border: 1px solid var(--border); background: #fbfcfa; padding: 17px; border-radius: 12px; }
+        .metric-label { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .7px; }
+        .metric-value { font-size: 24px; font-weight: 800; margin-top: 9px; letter-spacing: -.5px; }
+        .metric-note { font-size: 10px; color: var(--muted); margin-top: 4px; }
+        .message-box { margin-top: 20px; display: flex; gap: 12px; padding: 16px; background: #f2f6ee; border-radius: 12px; align-items: flex-start; }
+        .message-icon { width: 31px; height: 31px; flex: 0 0 31px; display: grid; place-items: center; border-radius: 9px; background: #e2eddc; font-size: 16px; }
+        .message-box strong { display: block; font-size: 12px; margin: 2px 0 5px; }
+        .message-box p { margin: 0; font-size: 11px; line-height: 1.7; color: #6c7b6e; overflow-wrap: anywhere; }
+        .error { display: none; margin-top: 15px; padding: 13px; border-radius: 10px; background: #fff0ee; border: 1px solid #f0d2cd; color: #a33329; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+        .step { display: flex; align-items: flex-start; gap: 10px; border: 1px solid var(--border); background: white; border-radius: 12px; padding: 15px; }
+        .step-icon { flex: 0 0 30px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: var(--soft); color: var(--green); font-size: 13px; font-weight: 800; }
+        .step strong { display: block; font-size: 11px; margin: 2px 0 5px; }
+        .step span { display: block; color: var(--muted); font-size: 10px; line-height: 1.6; }
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
+        .btn { display: inline-block; padding: 12px 16px; border-radius: 9px; text-decoration: none; font-size: 12px; font-weight: 750; }
+        .primary { background: var(--forest); color: white; }
+        .secondary { background: #eaf0e8; color: #3b5242; }
+        .footer { text-align: center; font-size: 10px; color: #89958a; margin-top: 27px; }
+        @media(max-width: 650px) {
+            .container { margin-top: 25px; }
+            .card-top, .card-body { padding: 20px; }
+            .metrics { grid-template-columns: 1fr; }
+            .metric { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+            .metric-value { margin-top: 0; }
+            .metric-note { display: none; }
+            .steps { grid-template-columns: 1fr; }
+        }
+        @media(max-width: 420px) {
+            .live { font-size: 0; }
+            .progress-heading { align-items: center; }
+            .percent { font-size: 28px; }
+            .progress-foot { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-mark">♧</div>
+        <div><h1>Wildlife Intelligence</h1><p>Camera-Trap Monitoring Platform</p></div>
+    </div>
+    <div class="live"><span class="live-dot"></span><span id="liveLabel">ANALYSIS SESSION</span></div>
+</header>
+
+<main class="container">
+    <a class="back" href="{{ url_for('dashboard') }}">← Return to dashboard</a>
+    <section class="heading">
+        <div class="eyebrow">Monitoring workspace / Live activity</div>
+        <h2>{{ session.name }}</h2>
+        <p class="subtitle">The uploaded dataset is being analysed by the animal detection and species-classification pipeline. Progress and results will update as processing continues.</p>
+    </section>
+
+    <section class="main-card">
+        <div class="card-top">
+            <div><h3>Pipeline execution</h3><p>Session ID: {{ session.id }} · Image processing monitor</p></div>
+            <span class="status-pill" id="statusLabel">Starting</span>
+        </div>
+        <div class="card-body">
+            <div class="progress-heading">
+                <strong id="progressTitle">Preparing analysis environment</strong>
+                <span class="percent" id="percentText">0%</span>
+            </div>
+            <div class="track" id="progressBar" role="progressbar" aria-label="Image processing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="fill active" id="progressFill"></div>
+            </div>
+            <div class="progress-foot">
+                <span id="countText">Waiting for image information…</span>
+                <span id="remainingLabel">Progress updates automatically</span>
+            </div>
+
+            <div class="metrics">
+                <div class="metric">
+                    <div><div class="metric-label">Images processed</div><div class="metric-note">Completed so far</div></div>
+                    <div class="metric-value" id="processedMetric">0</div>
+                </div>
+                <div class="metric">
+                    <div><div class="metric-label">Total images</div><div class="metric-note">In this session</div></div>
+                    <div class="metric-value" id="totalMetric">—</div>
+                </div>
+                <div class="metric">
+                    <div><div class="metric-label">Completion</div><div class="metric-note">Pipeline progress</div></div>
+                    <div class="metric-value" id="completionMetric">0%</div>
+                </div>
+            </div>
+
+            <div class="message-box">
+                <div class="message-icon" id="messageIcon">↻</div>
+                <div><strong id="messageHeading">Analysis in progress</strong><p id="messageText">Preparing to process camera-trap images. Please keep the application running.</p></div>
+            </div>
+            <div class="error" id="errorText"></div>
+
+            <div class="actions">
+                <a class="btn primary" id="resultsLink" href="{{ url_for('session_results', session_id=session.id) }}" style="display:none">View session results →</a>
+                <a class="btn secondary" href="{{ url_for('dashboard') }}">Return to dashboard</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="steps" aria-label="Analysis stages">
+        <div class="step"><div class="step-icon" id="stage1">01</div><div><strong>Dataset preparation</strong><span>Image list and model setup</span></div></div>
+        <div class="step"><div class="step-icon" id="stage2">02</div><div><strong>Detection and classification</strong><span>Locate animals and predict species</span></div></div>
+        <div class="step"><div class="step-icon" id="stage3">03</div><div><strong>Save monitoring results</strong><span>Store outputs for review</span></div></div>
+    </section>
+
+    <div class="footer">Wildlife Intelligence · Camera-Trap Species Detection for Wildlife Conservation</div>
+</main>
+
+<script>
+    const progressUrl = {{ url_for('session_progress', session_id=session.id) | tojson }};
+    const progressFill = document.getElementById("progressFill");
+    const percentText = document.getElementById("percentText");
+    const countText = document.getElementById("countText");
+    const messageText = document.getElementById("messageText");
+    const statusLabel = document.getElementById("statusLabel");
+    const progressTitle = document.getElementById("progressTitle");
+    const progressBar = document.getElementById("progressBar");
+    const errorText = document.getElementById("errorText");
+    const resultsLink = document.getElementById("resultsLink");
+    const processedMetric = document.getElementById("processedMetric");
+    const totalMetric = document.getElementById("totalMetric");
+    const completionMetric = document.getElementById("completionMetric");
+    const messageHeading = document.getElementById("messageHeading");
+    const messageIcon = document.getElementById("messageIcon");
+    const remainingLabel = document.getElementById("remainingLabel");
+    const liveLabel = document.getElementById("liveLabel");
+    let pollingStopped = false;
+
+    function setStage(id, done) {
+        const element = document.getElementById(id);
+        if (!element) return;
+        element.textContent = done ? "✓" : element.dataset.number || element.textContent;
+        element.style.background = done ? "#e2f0dc" : "";
+        element.style.color = done ? "#347650" : "";
+    }
+    ["stage1", "stage2", "stage3"].forEach((id, index) => {
+        document.getElementById(id).dataset.number = String(index + 1).padStart(2, "0");
+    });
+
+    async function updateProgress() {
+        if (pollingStopped) return;
+
+        try {
+            const response = await fetch(progressUrl, { cache: "no-store" });
+            if (!response.ok) throw new Error("Progress endpoint returned " + response.status);
+
+            const data = await response.json();
+            const status = String(data.status || "Processing");
+            const percent = Math.max(0, Math.min(100, Number(data.percent) || 0));
+            const current = Math.max(0, Number(data.current) || 0);
+            const total = Math.max(0, Number(data.total) || 0);
+            const isComplete = status === "Completed" || status === "Completed with errors";
+            const isFailed = status === "Failed" || status === "Timed out";
+            const isDone = isComplete || isFailed;
+
+            progressFill.style.width = (isComplete ? 100 : percent) + "%";
+            percentText.textContent = (isComplete ? 100 : percent) + "%";
+            completionMetric.textContent = (isComplete ? 100 : percent) + "%";
+            processedMetric.textContent = current;
+            totalMetric.textContent = total || "—";
+            progressBar.setAttribute("aria-valuenow", isComplete ? 100 : percent);
+
+            statusLabel.textContent = status;
+            statusLabel.style.background = isComplete ? "#e5f3e1" : isFailed ? "#fff0ee" : "#edf4e9";
+            statusLabel.style.color = isComplete ? "#2d7144" : isFailed ? "#a33329" : "#326845";
+            liveLabel.textContent = isComplete ? "SESSION COMPLETE" : isFailed ? "ACTION REQUIRED" : "ANALYSIS SESSION";
+
+            progressTitle.textContent = isComplete ? "Analysis finished successfully" :
+                isFailed ? "Analysis could not finish" :
+                total ? "Analysing camera-trap images" : "Preparing analysis environment";
+
+            countText.textContent = total ? `${current} of ${total} images processed` : "Waiting for image information…";
+            messageText.textContent = data.message || (isComplete ? "The analysis results are ready to review." : "Processing images. Updates will appear here automatically.");
+            messageHeading.textContent = isComplete ? "Session ready for review" : isFailed ? "Processing stopped" : "Analysis in progress";
+            messageIcon.textContent = isComplete ? "✓" : isFailed ? "!" : "↻";
+            remainingLabel.textContent = isComplete ? "All processing steps finished" : isFailed ? "Check the error details below" : "Progress updates automatically";
+
+            setStage("stage1", total > 0);
+            setStage("stage2", current > 0);
+            setStage("stage3", isComplete);
+
+            if (isFailed) {
+                errorText.style.display = "block";
+                errorText.textContent = data.error || data.message || "An unexpected processing error occurred. Check the pipeline log.";
+            }
+
+            if (isComplete) {
+                progressFill.classList.remove("active");
+                resultsLink.style.display = "inline-block";
+            }
+            if (isDone) pollingStopped = true;
+        } catch (error) {
+            messageHeading.textContent = "Reconnecting to progress service";
+            messageText.textContent = "The latest progress could not be retrieved. The page will retry automatically.";
+        }
+
+        if (!pollingStopped) setTimeout(updateProgress, 1500);
+    }
+    updateProgress();
+</script>
+</body>
+</html>

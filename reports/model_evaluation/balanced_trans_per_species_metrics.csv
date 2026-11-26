@@ -1,0 +1,10 @@
+species,total_images,correct_predictions,incorrect_predictions,accuracy
+rabbit,70,6,64,0.0857
+dog,80,18,62,0.225
+cat,70,19,51,0.2714
+raccoon,136,40,96,0.2941
+coyote,45,18,27,0.4
+bobcat,793,363,430,0.4578
+bird,5,3,2,0.6
+opossum,425,272,153,0.64
+skunk,49,36,13,0.7347
